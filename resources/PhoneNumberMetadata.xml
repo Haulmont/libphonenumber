@@ -17456,8 +17456,12 @@
           <leadingDigits>[24-6]</leadingDigits>
           <format>$1 $2</format>
         </numberFormat>
+        <numberFormat pattern="(\d{3})(\d{5,7})" nationalPrefixFormattingRule="$NP$FG">
+          <leadingDigits>1</leadingDigits>
+          <format>$1 $2</format>
+        </numberFormat>
         <numberFormat pattern="(\d{3})(\d{6,7})" nationalPrefixFormattingRule="$NP$FG">
-          <leadingDigits>[17]</leadingDigits>
+          <leadingDigits>7</leadingDigits>
           <format>$1 $2</format>
         </numberFormat>
         <numberFormat pattern="(\d{3})(\d{3})(\d{3,4})" nationalPrefixFormattingRule="$NP$FG">
@@ -17467,8 +17471,9 @@
       </availableFormats>
       <generalDesc>
         <nationalNumberPattern>
+          1\d{7,9}|
           (?:
-            [17]\d\d|
+            7\d\d|
             900
           )\d{6,7}|
           (?:
@@ -17507,19 +17512,17 @@
            As per Communication authority of Kenya range 10[0-2] is assigned to "Airtel" and 11[01]
            is assigned to "Safaricom". -->
       <mobile>
-        <possibleLengths national="9,10"/>
+        <possibleLengths national="[8-10]"/>
         <exampleNumber>712123456</exampleNumber>
         <nationalNumberPattern>
-          (?:
-            1(?:
-              0[0-8]|
-              [18]\d|
-              2[014]|
-              3[05-9]|
-              4[0-6]
-            )|
-            7\d\d
-          )\d{6,7}
+          1(?:
+            0[0-8]|
+            [18]\d|
+            2[014]|
+            30|
+            4[0-5]
+          )\d{5,7}|
+          7\d{8,9}
         </nationalNumberPattern>
       </mobile>
       <!-- Longer numbers have been found than the plan suggests, so we support them here too. -->
